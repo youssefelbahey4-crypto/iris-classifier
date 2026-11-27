@@ -17,3 +17,21 @@
 - Configure the UI to call the API at `http://api:8000` from inside Compose; use the Compose service name, not `localhost`.
 - Start the full stack from the project root with `docker compose up --build`.
 - Verify the UI prediction, API docs at `http://localhost:8000/docs`, and inference records in PostgreSQL.
+
+## Run the full stack
+
+From the repository root, run:
+
+```sh
+docker compose up --build
+```
+
+Open the Streamlit form at <http://localhost:8501> and the interactive API
+documentation at <http://localhost:8000/docs>. Submitting a prediction sends
+the four measurements to `POST /predict`; the API stores each input and its
+predicted class in the PostgreSQL `inferences` table. PostgreSQL data persists
+in the `postgres_data` volume. To inspect recent records, run:
+
+```sh
+docker compose exec db psql -U postgres -d iris -c "SELECT id, features, prediction, created_at FROM inferences ORDER BY id DESC LIMIT 10;"
+```

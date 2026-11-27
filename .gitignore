@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The assignment requires the Compose database URL to be present in the repo.
+!/api/.env
